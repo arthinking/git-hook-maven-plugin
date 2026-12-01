@@ -1,6 +1,11 @@
 #!/bin/bash
 # Just for commit-msg hook
-# hook.version@1.0.1
+# hook.version@1.0.2
+
+# Git writes MERGE_HEAD while creating a merge commit.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+  exit 0
+fi
 
 COLOR_RED='\033[0;31m'
 COLOR_NONE='\033[0m'

@@ -66,8 +66,10 @@ public class GitHookInstaller {
         // 获取git hook文件夹
         File gitHooksFolder = getGitHookFolder();
 
-        // 判断时是否git项目
-        checkIsGitRepo(gitHooksFolder);
+        if (!gitHooksFolder.isDirectory()) {
+            log.info("No local .git/hooks directory; skipping hook installation.");
+            return;
+        }
 
         // 获取当前处理的git hook的完整路径
         File gitHookFile = new File(gitHooksFolder + File.separator + this.gitHookName);
@@ -122,19 +124,6 @@ public class GitHookInstaller {
         }
 
         throw new MojoExecutionException("Git hook File not found: " + gitHookScriptPath);
-    }
-
-    /**
-     * 判断是否git项目
-     *
-     * @param gitHooksFolder git hook folder
-     * @throws MojoExecutionException
-     */
-    private void checkIsGitRepo(File gitHooksFolder) throws MojoExecutionException {
-        if(!gitHooksFolder.exists()) {
-            log.error("This is not a git repository, initial git hooks fail...");
-            throw new MojoExecutionException("This is not a git repository, initial git hooks fail...");
-        }
     }
 
     /**
